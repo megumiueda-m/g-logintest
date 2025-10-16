@@ -6,9 +6,24 @@
     <title>Document</title>
 </head>
 <body>
-      <h1>Firebase Googleログイン</h1>
-  <button id="google-login">Googleでログイン</button>
+      <h1>Googleでログインしてください😆</h1>
+  <button id="google-login">ログインする</button>
   <p id="user-info"></p>
+
+<style>
+  button{
+    background-color: #4DC9FF;
+    border: none;
+    color: #fff;
+    font-weight: bold;
+    width: 200px;
+    height: 50px;
+    border-radius: 10px;
+  }
+  p{
+    background-color: beige;
+  }
+</style>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-app.js";
@@ -37,7 +52,7 @@ document.getElementById("google-login").addEventListener("click", async () => {
   try {
     const result = await signInWithPopup(auth, provider);
     const user = result.user;
-    document.getElementById("user-info").textContent = `ログイン成功！メール: ${user.email}`;
+    document.getElementById("user-info").textContent = `ようこそ: ${user.email}さん！`;
     console.log("ユーザー情報:", user);
   } catch (error) {
     console.error("ログイン失敗:", error);
