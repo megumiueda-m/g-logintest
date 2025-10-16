@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+      <h1>Firebase Googleログイン</h1>
+  <button id="google-login">Googleでログイン</button>
+  <p id="user-info"></p>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-app.js";
+import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-analytics.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js";
+
+// Firebase初期化
+const firebaseConfig = {
+  apiKey: "AIzaSyBxnrc8apVL91HpjmpHMPLHtawYaN5p4BQ",
+  authDomain: "g-login-test-344c6.firebaseapp.com",
+  projectId: "g-login-test-344c6",
+  storageBucket: "g-login-test-344c6.firebasestorage.app",
+  messagingSenderId: "121396484475",
+  appId: "1:121396484475:web:f6aba657c62fe0892905de",
+  measurementId: "G-XT0CC9B919"
+};
+
+const app = initializeApp(firebaseConfig);
+const analytics = getAnalytics(app);
+
+const auth = getAuth(app);
+const provider = new GoogleAuthProvider();
+
+// ボタン押下でGoogleログイン
+document.getElementById("google-login").addEventListener("click", async () => {
+  try {
+    const result = await signInWithPopup(auth, provider);
+    const user = result.user;
+    document.getElementById("user-info").textContent = `ログイン成功！メール: ${user.email}`;
+    console.log("ユーザー情報:", user);
+  } catch (error) {
+    console.error("ログイン失敗:", error);
+  }
+});
+</script>
+
+</body>
+</html>
